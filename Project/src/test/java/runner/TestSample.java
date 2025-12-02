@@ -41,7 +41,7 @@ public class TestSample {
             Thread.sleep(1000);
             driver.findElement(By.id("password")).sendKeys("password");
             Thread.sleep(1000);
-            driver.findElement(By.id("login").click();
+            driver.findElement(By.id("login")).click();
 
             // Perform any additional actions (e.g., interacting with elements)
         
