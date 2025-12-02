@@ -2,6 +2,8 @@ package runner;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -9,13 +11,14 @@ import org.openqa.selenium.support.events.EventFiringDecorator;
 import org.openqa.selenium.support.events.WebDriverListener;
 import org.testng.annotations.Test;
 import utils.EventHandler;
+import java.lang.Thread;
 
 public class TestSample {
 
     public static WebDriver driver;
 
     @Test
-    public void testMain() {
+    public void testMain() throws InterruptedException {
         try {
             driver = new RemoteWebDriver(new URL("http://localhost:4444"), new ChromeOptions());
             
@@ -33,7 +36,12 @@ public class TestSample {
             driver = new EventFiringDecorator<>(listener).decorate(driver);
 
             // Start your script from here
-            driver.get("URL");
+            driver.get("https:adactinhotelapp.com");
+            driver.findElement(By.id("username")).sendKeys("Salman");
+            Thread.sleep(1000);
+            driver.findElement(By.id("password")).sendKeys("password");
+            Thread.sleep(1000);
+            driver.findElement(By.id("login").click();
 
             // Perform any additional actions (e.g., interacting with elements)
         
